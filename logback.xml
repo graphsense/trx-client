@@ -9,8 +9,10 @@
     <encoder>
     <pattern>%d{HH:mm:ss.SSS} %-5level [%t] [%c{1}]\(%F:%L\) %m%n</pattern>
     </encoder>
-    <filter class="ch.qos.logback.classic.filter.ThresholdFilter">-->
-    <level>INFO</level>
+    <!-- WARN on stdout: INFO (peer chatter, LevelDB stats, block dumps) was
+         ~350 MB/day in docker logs and Loki. Sync progress: /wallet/getnowblock. -->
+    <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+    <level>WARN</level>
     </filter>
     </appender>
 
