@@ -3,6 +3,10 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [26.10.1] - 2026-10-22
+### Changed
+- bump version v4.8.2.3 -> v4.8.2.4 (mandatory upgrade)
+
 ## [26.10.0] - 2026-10-12
 ### Changed
 - log only WARN and above to stdout (INFO was ~350 MB/day of docker logs)
