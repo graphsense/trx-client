@@ -9,11 +9,6 @@
     <encoder>
     <pattern>%d{HH:mm:ss.SSS} %-5level [%t] [%c{1}]\(%F:%L\) %m%n</pattern>
     </encoder>
-    <!-- WARN on stdout: INFO (peer chatter, LevelDB stats, block dumps) was
-         ~350 MB/day in docker logs and Loki. Sync progress: /wallet/getnowblock. -->
-    <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
-    <level>WARN</level>
-    </filter>
     </appender>
 
     <appender name="FILE"
@@ -47,22 +42,20 @@
         <appender-ref ref="FILE"/>
     </appender>
 
-    <root level="INFO">
+    <!-- stdout: WARN and above from everything, INFO only from the lifecycle
+         loggers below (start, services up/down, clean stop). All INFO was
+         ~350 MB/day in docker logs and Loki (peer chatter, LevelDB stats,
+         block dumps). Sync progress: /wallet/getnowblock. -->
+    <root level="WARN">
         <appender-ref ref="STDOUT"/>
         <!--<appender-ref ref="ASYNC"/>-->
     </root>
 
+    <!-- "Full node running.", api services starting/started/stopped, config summary at start -->
     <logger name="app" level="INFO"/>
-    <logger name="net" level="INFO"/>
-    <logger name="backup" level="INFO"/>
-    <logger name="discover" level="INFO"/>
-    <logger name="crypto" level="INFO"/>
-    <logger name="utils" level="INFO"/>
-    <logger name="actuator" level="INFO"/>
-    <logger name="API" level="INFO"/>
-    <logger name="witness" level="INFO"/>
-    <logger name="DB" level="INFO"/>
-    <logger name="capsule" level="INFO"/>
-    <logger name="VM" level="INFO"/>
+    <!-- each RPC/HTTP service: "starting on", "started", "shutdown complete" -->
+    <logger name="service" level="INFO"/>
+    <!-- "start to close" / "close end": the end of a clean stop (Spring's context logger) -->
+    <logger name="org.tron.common.application.TronApplicationContext" level="INFO"/>
 
 </configuration>
