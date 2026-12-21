@@ -3,6 +3,10 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [26.12.0] - 2026-12-21
+### Changed
+- bump version v4.8.2.4 -> v4.8.3 (mandatory upgrade, block version 40)
+
 ## [26.10.2] - 2026-11-02
 ### Fixed
 - log start and stop again: INFO on stdout from the lifecycle loggers (`app`,
