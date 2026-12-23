@@ -8,12 +8,15 @@ LABEL org.opencontainers.image.source="https://github.com/graphsense/trx-client"
 ENV TZ=UTC
 ARG UID=10000
 
+# apt-get upgrade: security updates of the base image's packages
 RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && \
     echo $TZ > /etc/timezone && \
     apt-get update && \
+    apt-get upgrade -y --no-install-recommends && \
     apt-get install --no-install-recommends -y \
         libgoogle-perftools4 \
         wget && \
+    rm -rf /var/lib/apt/lists/* && \
     useradd -m -r -u $UID -d /opt/graphsense dockeruser &&  \
     mkdir -p /opt/graphsense/data && \
     chown -R dockeruser /opt/graphsense
